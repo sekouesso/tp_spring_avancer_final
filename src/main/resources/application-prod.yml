@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://prod-host:5432/banksphere_db
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: 86400000
+  cookie-name: "jwt-token"    # nom du cookie
+  cookie-max-age: 86400       # 24h en secondes (utilisé pour le cookie)
+  cookie-secure: true        # passe à true en production
+  cookie-same-site: Lax
+
+logging:
+  level:
+    com.banksphere: INFO

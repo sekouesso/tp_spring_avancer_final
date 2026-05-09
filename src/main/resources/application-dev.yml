@@ -1,0 +1,75 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/banksphere_db
+    username: postgres
+    password: esso
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: false
+    baseline-on-migrate: false
+    locations: classpath:db/migration
+    schemas: public
+
+
+
+app:
+  security:
+    otp-enabled: true
+    otp-expiration-minutes: 5
+    max-otp-attempts: 3
+
+  business:
+    transfer-otp-threshold: 500000
+    external-transfer-enabled: true
+    beneficiary-creation-enabled: true
+    default-currency: XOF
+    daily-transfer-limit: 5000000
+
+  document:
+    upload-dir: ./uploads/documents
+    base-url: /documents
+  jwtToken:
+    secret: "WF/29nD4mEuoAPoNXJpRfB8hfw8+x8fAMjyR1r+WS6Rvzka/otg2InAhxa4zyuJ5nEiqtsTcVgLqC5d6/pqumA=="
+    access-token-expiration-ms: 86400000        # 24h en millisecondes
+    refresh-token-expiration-ms: 604800000
+    access-cookie-name: "access-token"    # nom du cookie
+    refresh-cookie-name: "refresh-token"
+    cookie-max-age: 86400       # 24h en secondes (utilisé pour le cookie)
+    cookie-secure: false        # passe à true en production
+    cookie-same-site: Lax
+
+logging:
+  level:
+    com.banksphere: DEBUG
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics, env, loggers   # endpoints exposés
+  endpoint:
+    health:
+      show-details: always          # affiche les détails (composants, base de données, etc.)
+      probes:
+        enabled: true               # readiness + liveness probes
+    info:
+      enabled: true
+    metrics:
+      enabled: true
+  info:
+    env:
+      enabled: true
+
+springdoc:
+  swagger-ui:
+    url: /v3/api-docs
+    path: /swagger-ui.html
+    with-credentials: true
+
